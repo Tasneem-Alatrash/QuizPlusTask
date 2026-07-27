@@ -1,7 +1,4 @@
-import java.util.Arrays;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class Main {
@@ -13,7 +10,13 @@ public class Main {
                 new Employee(4L, "Lina",  "Fadi",    PositionEnum.BE, new Date()),
                 new Employee(5L, "Nour",  "Sami",    PositionEnum.HR, new Date())
         );
-
+        List<Card> cards = Arrays.asList(
+                new Card("c1", "FP_A", new Date(2025 - 1900, 0, 1)),
+                new Card("c2", "FP_A", new Date(2027 - 1900, 0, 1)),
+                new Card("c3", "FP_B", new Date(2026 - 1900, 0, 1)),
+                new Card("c4", "FP_A", new Date(2024 - 1900, 0, 1)),
+                new Card("c5", "FP_B", new Date(2028 - 1900, 0, 1))
+        );
 
         String Ids = employees.stream()
                 .map(emp -> emp.getId().toString())
@@ -30,6 +33,17 @@ public class Main {
         Map<PositionEnum , List<Employee>> position = employees.stream()
                 .collect(Collectors.groupingBy(emp -> emp.getPosition()));
         System.out.println(position);
+
+        Map<String, Optional<Card>> newest = cards.stream()
+                .collect(Collectors.groupingBy(Card::getFingerprint,
+                        Collectors.maxBy(Comparator.comparing(Card::getExpiryDate)))
+                );
+        System.out.println(newest);
+        List<Card> ListCard = newest.values().stream()
+                .map(opt -> opt.get())
+                .collect(Collectors.toList());
+        System.out.println(ListCard);
+
     }
     enum PositionEnum { QA, BE, FE, HR }
     static class Employee{
@@ -123,7 +137,10 @@ public class Main {
         public void setExpiryDate(Date expiryDate) {
             this.expiryDate = expiryDate;
         }
-
+        @Override
+        public String toString() {
+            return id + "(" + fingerprint + ", " + (expiryDate.getYear() + 1900) + ")";
+        }
 
     }
 

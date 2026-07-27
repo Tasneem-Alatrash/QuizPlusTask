@@ -1,8 +1,35 @@
+import java.util.Arrays;
 import java.util.Date;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class Main {
     public static void main(String[] args) {
+        List<Employee> employees = Arrays.asList(
+                new Employee(1L, "Ali",   "Yousef",  PositionEnum.QA, new Date()),
+                new Employee(2L, "Sara",  "Khaled",  PositionEnum.BE, new Date()),
+                new Employee(3L, "Omar",  "Nabil",   PositionEnum.FE, new Date()),
+                new Employee(4L, "Lina",  "Fadi",    PositionEnum.BE, new Date()),
+                new Employee(5L, "Nour",  "Sami",    PositionEnum.HR, new Date())
+        );
 
+
+        String Ids = employees.stream()
+                .map(emp -> emp.getId().toString())
+                .collect(Collectors.joining(","));
+        System.out.println(Ids);
+
+        Map<Long, Employee> employeeMap = employees.stream().
+                collect(Collectors.toMap(
+                        emp -> emp.getId(),
+                        emp -> emp
+                ));
+        System.out.println(employeeMap);
+
+        Map<PositionEnum , List<Employee>> position = employees.stream()
+                .collect(Collectors.groupingBy(emp -> emp.getPosition()));
+        System.out.println(position);
     }
     enum PositionEnum { QA, BE, FE, HR }
     static class Employee{
@@ -96,7 +123,6 @@ public class Main {
         public void setExpiryDate(Date expiryDate) {
             this.expiryDate = expiryDate;
         }
-
 
 
     }
